@@ -15,6 +15,11 @@ namespace GameFramework.Runtime.UI
             public UIPanelEntity Entity { get; internal set; }
 
             internal float CloseTime { get; set; }
+
+            /// <summary>
+            /// 加载中又被打开时，等加载完成再回调的打开请求
+            /// </summary>
+            internal Action<UIPanelEntity> OnLoaded { get; set; }
         }
 
         private IPanelAddressResolver _panelAddressResolver;

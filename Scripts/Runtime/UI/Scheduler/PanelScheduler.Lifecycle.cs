@@ -1,4 +1,5 @@
 using System;
+using Dories.Logging;
 #if TASK_BASED_OPEN_PANEL
 using System.Threading.Tasks;
 #endif
@@ -88,14 +89,22 @@ namespace GameFramework.Runtime.UI
 
             if (_panels.TryGetValue(panelType, out var panelInfo))
             {
-                //界面已经打开
+                //已打开或加载中：普通打开忽略并回调同一实体；弹窗队列仍抛异常，否则队列会停住
                 if (panelInfo.Status == PanelStatus.Active)
                 {
-                    throw new InvalidOperationException($"Panel {panelType.Name} is already opened");
+                    if (openByPopup)
+                        throw new InvalidOperationException($"Panel {panelType.Name} is already opened");
+
+                    Log.Warn("UISystem", $"Panel {panelType.Name} is already opened, ignored");
+                    onComplete?.Invoke(panelInfo.Entity);
                 }
                 else if (panelInfo.Status == PanelStatus.Loading)
                 {
-                    throw new InvalidOperationException($"Panel {panelType.Name} is already loading");
+                    if (openByPopup)
+                        throw new InvalidOperationException($"Panel {panelType.Name} is already loading");
+
+                    Log.Warn("UISystem", $"Panel {panelType.Name} is already loading, ignored");
+                    panelInfo.OnLoaded += onComplete;
                 }
                 else if (panelInfo.Status == PanelStatus.Inactive)
                 {
@@ -146,6 +155,10 @@ namespace GameFramework.Runtime.UI
                     }
 
                     onComplete?.Invoke(panelEntity);
+
+                    var waiting = panelInfo.OnLoaded;
+                    panelInfo.OnLoaded = null;
+                    waiting?.Invoke(panelEntity);
                 }
 
                 if (_preloadPanels.TryGetValue(panelType, out var request))
