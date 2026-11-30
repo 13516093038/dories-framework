@@ -316,5 +316,28 @@ namespace GameFramework.Runtime.UI
                 ReleasePanel(panelType, userData);
             }
         }
+
+        /// <summary>
+        /// 释放除指定界面外已加载的全部界面（打开的先关闭）；加载中的界面不处理
+        /// </summary>
+        /// <param name="excludedPanelTypes">保留不释放的界面类型</param>
+        internal void ReleaseAllPanels(Type[] excludedPanelTypes)
+        {
+            _pendingReleasePanels.Clear();
+
+            foreach (var panelInfo in _panels.Values)
+            {
+                if (panelInfo.Status != PanelStatus.Loading &&
+                    Array.IndexOf(excludedPanelTypes, panelInfo.PanelType) < 0)
+                {
+                    _pendingReleasePanels.Add(panelInfo.PanelType);
+                }
+            }
+
+            foreach (var panelType in _pendingReleasePanels)
+            {
+                ReleasePanel(panelType);
+            }
+        }
     }
 }

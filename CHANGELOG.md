@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.6] - 2026-11-30
+
+### Added
+
+- `UISystem.ReleaseAllPanels(params Type[] excludedPanelTypes)`：释放除指定界面外已加载的全部界面（打开的先关闭），加载中的界面不处理；例：换场景时只保留加载幕布
+
 ## [1.0.5] - 2026-11-30
 
 ### Added

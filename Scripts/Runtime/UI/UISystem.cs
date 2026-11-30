@@ -239,6 +239,16 @@ namespace GameFramework.Runtime.UI
             _panelScheduler.ReleasePanels(group, userData);
         }
 
+        /// <summary>
+        /// 释放除指定界面外已加载的全部界面（打开的先关闭）；加载中的界面不处理
+        /// </summary>
+        /// <param name="excludedPanelTypes">保留不释放的界面类型</param>
+        public void ReleaseAllPanels(params Type[] excludedPanelTypes)
+        {
+            ThrowIfNotInit();
+            _panelScheduler.ReleaseAllPanels(excludedPanelTypes);
+        }
+
         #endregion
 
         #region Preload Panel
