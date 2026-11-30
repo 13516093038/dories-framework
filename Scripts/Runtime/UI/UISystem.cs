@@ -196,6 +196,26 @@ namespace GameFramework.Runtime.UI
 
         #endregion
 
+        #region Query Panel
+
+        /// <summary>
+        /// 界面是否处于打开状态，可用来在 ClosePanel 前判断；UISystem 未初始化时返回 false
+        /// </summary>
+        public bool IsPanelOpen(Type panelType)
+        {
+            return _isInit && _panelScheduler.IsPanelOpen(panelType);
+        }
+
+        /// <summary>
+        /// 界面是否处于打开状态，可用来在 ClosePanel 前判断；UISystem 未初始化时返回 false
+        /// </summary>
+        public bool IsPanelOpen<T>() where T : UIPanelEntity
+        {
+            return IsPanelOpen(typeof(T));
+        }
+
+        #endregion
+
         #region Release Panel
 
         public void ReleasePanel(Type panelType, object userData = null)

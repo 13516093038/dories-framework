@@ -75,6 +75,14 @@ namespace GameFramework.Runtime.UI
             panelLayerEntity.InitLayerSettings();
         }
 
+        /// <summary>
+        /// 界面是否处于打开状态（加载中、已关闭、未加载都返回 false）
+        /// </summary>
+        internal bool IsPanelOpen(Type panelType)
+        {
+            return _panels.TryGetValue(panelType, out var panelInfo) && panelInfo.Status == PanelStatus.Active;
+        }
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void ThrowIfInValidType(Type panelType)
         {

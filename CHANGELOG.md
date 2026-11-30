@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.4] - 2026-11-30
+
+### Added
+
+- `UISystem.IsPanelOpen(Type)` / `IsPanelOpen<T>()`：查询界面是否处于打开状态（加载中、已关闭、未加载返回 false），可在 `ClosePanel` 前判断，避免重复关闭抛异常；UISystem 未初始化时返回 false
+
 ## [1.0.3] - 2026-11-27
 
 ### Changed
