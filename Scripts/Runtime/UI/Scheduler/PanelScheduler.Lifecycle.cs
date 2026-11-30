@@ -293,5 +293,28 @@ namespace GameFramework.Runtime.UI
         {
             ReleasePanel(typeof(T), userData);
         }
+
+        /// <summary>
+        /// 释放界面组里已加载的全部界面（打开的先关闭）；加载中的界面不处理
+        /// </summary>
+        /// <param name="group">界面组</param>
+        /// <param name="userData">用户数据</param>
+        internal void ReleasePanels(UIGroup group, object userData = null)
+        {
+            _pendingReleasePanels.Clear();
+
+            foreach (var panelInfo in _panels.Values)
+            {
+                if (panelInfo.Group == group && panelInfo.Status != PanelStatus.Loading)
+                {
+                    _pendingReleasePanels.Add(panelInfo.PanelType);
+                }
+            }
+
+            foreach (var panelType in _pendingReleasePanels)
+            {
+                ReleasePanel(panelType, userData);
+            }
+        }
     }
 }

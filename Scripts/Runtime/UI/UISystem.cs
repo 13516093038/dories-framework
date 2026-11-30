@@ -230,6 +230,15 @@ namespace GameFramework.Runtime.UI
             _panelScheduler.ReleasePanel<T>(userData);
         }
 
+        /// <summary>
+        /// 释放界面组里已加载的全部界面（打开的先关闭）；加载中的界面不处理
+        /// </summary>
+        public void ReleasePanels(UIGroup group, object userData = null)
+        {
+            ThrowIfNotInit();
+            _panelScheduler.ReleasePanels(group, userData);
+        }
+
         #endregion
 
         #region Preload Panel

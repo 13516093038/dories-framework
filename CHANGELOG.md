@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.5] - 2026-11-30
+
+### Added
+
+- `UISystem.ReleasePanels(UIGroup)`：释放某个界面组里已加载的全部界面（打开的先关闭），加载中的界面不处理；用于换场景前批量释放，不必遍历 UISystem 下的物体
+
 ## [1.0.4] - 2026-11-30
 
 ### Added
