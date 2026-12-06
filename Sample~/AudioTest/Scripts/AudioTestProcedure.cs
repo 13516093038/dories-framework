@@ -1,6 +1,5 @@
 using Cysharp.Threading.Tasks;
-using Dories.Fsm.Runtime;
-using Dories.Fsm.Runtime.Procedure;
+using GameFramework.Runtime.Procedure;
 using GameFramework.Runtime.GameBase;
 
 namespace GameFramework.Test.AudioTest.Scripts
@@ -12,9 +11,9 @@ namespace GameFramework.Test.AudioTest.Scripts
     {
         public const string Click = "Click";
 
-        protected override void OnEnter(FsmEntity<ProcedureSystem> fsm)
+        public override void OnEnter()
         {
-            base.OnEnter(fsm);
+            base.OnEnter();
 
             // 高频音效预加载并常驻，避免首次播放的加载延迟
             GameEntry.Audio.PreloadAsync(Click, keepAlive: true).Forget();

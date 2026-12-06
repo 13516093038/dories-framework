@@ -1,5 +1,4 @@
-using Dories.Fsm.Runtime;
-using Dories.Fsm.Runtime.Procedure;
+using GameFramework.Runtime.Procedure;
 using GameFramework.Runtime.GameBase;
 using UnityEngine;
 
@@ -11,9 +10,9 @@ namespace GameFramework.Test.UITest.Scripts
     /// </summary>
     public class UITestPatchProcedure : ProcedureBase
     {
-        protected override void OnEnter(FsmEntity<ProcedureSystem> fsm)
+        public override void OnEnter()
         {
-            base.OnEnter(fsm);
+            base.OnEnter();
 
             GameEntry.Patch
                 .BuildNeedUpdateListener(downloader => downloader.StartDownload())
@@ -23,7 +22,7 @@ namespace GameFramework.Test.UITest.Scripts
                     // UISystem 勾了 Auto Init 时已初始化
                     if (!GameEntry.UI.IsInit)
                         GameEntry.UI.Init();
-                    ChangeState<UITestProcedure>(fsm);
+                    ChangeProcedure<UITestProcedure>();
                 })
                 .BuildPatchFailedListener(error => Debug.LogError($"Patch failed: {error}"))
                 .BuildPatchErrorListener(error => Debug.LogError($"Patch error: {error}"))

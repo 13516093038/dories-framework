@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.0] - 2026-12-06
+
+### Changed
+
+- 流程改为框架内置并基于 UnityHFSM：`GameFramework.Runtime.Procedure` 下的 `ProcedureSystem`（继承 UnityHFSM `StateMachine<Type, Type, string>`）与 `ProcedureBase`（继承 `ActionState`），不再依赖 `com.dories.fsm`
+- 流程回调改为 `public override void OnEnter()` 等无参写法，`ChangeState<T>(fsm)` 改为 `ChangeProcedure<T>()`
+- `GameEntry` 每帧驱动流程状态机（`Update` 中 `OnLogic`），流程可使用 UnityHFSM 的条件转换、触发器、ExitTime
+- 依赖从 `com.dories.fsm` 改为 OpenUPM 上的 `com.inspiaaa.unityhfsm`，使用方工程需在 OpenUPM scopedRegistry 中加入 `com.inspiaaa`
+
+### Added
+
+- 流程 EditMode 单元测试（`Tests/Runtime`）与流程示例（`Sample~/ProcedureTest`）
+
 ## [1.0.6] - 2026-11-30
 
 ### Added

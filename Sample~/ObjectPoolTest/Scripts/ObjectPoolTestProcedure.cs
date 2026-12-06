@@ -1,6 +1,5 @@
 using Cysharp.Threading.Tasks;
-using Dories.Fsm.Runtime;
-using Dories.Fsm.Runtime.Procedure;
+using GameFramework.Runtime.Procedure;
 using GameFramework.Runtime.GameBase;
 
 namespace GameFramework.Test.ObjectPoolTest.Scripts
@@ -13,9 +12,9 @@ namespace GameFramework.Test.ObjectPoolTest.Scripts
         // 收集规则 AddressByFileName，地址即预制体文件名
         public const string BulletKey = "PoolBullet";
 
-        protected override void OnEnter(FsmEntity<ProcedureSystem> fsm)
+        public override void OnEnter()
         {
-            base.OnEnter(fsm);
+            base.OnEnter();
 
             // 预热 20 个，keepAlive 后不参与空闲释放
             GameEntry.ObjectPool.PrewarmAsync(BulletKey, 20, keepAlive: true).Forget();

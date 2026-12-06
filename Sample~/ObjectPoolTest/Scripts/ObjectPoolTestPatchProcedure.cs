@@ -1,5 +1,4 @@
-using Dories.Fsm.Runtime;
-using Dories.Fsm.Runtime.Procedure;
+using GameFramework.Runtime.Procedure;
 using GameFramework.Runtime.GameBase;
 using UnityEngine;
 
@@ -11,16 +10,16 @@ namespace GameFramework.Test.ObjectPoolTest.Scripts
     /// </summary>
     public class ObjectPoolTestPatchProcedure : ProcedureBase
     {
-        protected override void OnEnter(FsmEntity<ProcedureSystem> fsm)
+        public override void OnEnter()
         {
-            base.OnEnter(fsm);
+            base.OnEnter();
 
             GameEntry.Patch
                 .BuildNeedUpdateListener(downloader => downloader.StartDownload())
                 .BuildPatchCompleteListener(() =>
                 {
                     GameEntry.Asset.SetDefaultPackage("DefaultPackage");
-                    ChangeState<ObjectPoolTestProcedure>(fsm);
+                    ChangeProcedure<ObjectPoolTestProcedure>();
                 })
                 .BuildPatchFailedListener(error => Debug.LogError($"Patch failed: {error}"))
                 .BuildPatchErrorListener(error => Debug.LogError($"Patch error: {error}"))

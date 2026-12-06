@@ -1,5 +1,5 @@
 using System;
-using Dories.Fsm.Runtime.Procedure;
+using GameFramework.Runtime.Procedure;
 using Dories.Logging;
 using GameFramework.Runtime.GameBase.GameProfile;
 using GameFramework.Runtime.UI;
@@ -105,7 +105,7 @@ namespace GameFramework.Runtime.GameBase
                     continue;
 
                 var procedure = TypeUtil.CreateTypeInstance<ProcedureBase>(typeName);
-                Procedure.RegisterProcedure(procedure);
+                Procedure.AddProcedure(procedure);
                 if (typeName == _entranceProcedure)
                     entrance = procedure.GetType();
             }
@@ -116,7 +116,14 @@ namespace GameFramework.Runtime.GameBase
                 return;
             }
 
-            Procedure.StartProcedure(entrance);
+            Procedure.Start(entrance);
+        }
+
+        // UnityHFSM 需要每帧 OnLogic 才会检查转换、调用流程的 OnLogic
+        private void Update()
+        {
+            if (Procedure is { IsInitialized: true })
+                Procedure.OnLogic();
         }
 
         private void OnDestroy()

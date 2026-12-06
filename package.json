@@ -1,9 +1,9 @@
 {
     "name": "com.dories.gameframework",
     "displayName": "Dories GameFramework",
-    "version": "1.0.6",
+    "version": "1.1.0",
     "unity": "2022.3",
-    "description": "游戏入口、UI 面板调度与平台安全区适配。UI 异步依赖 UniTask，资源加载适配依赖 Dories YooAssetSystem。",
+    "description": "游戏入口、基于 UnityHFSM 的流程、UI 面板调度与平台安全区适配。UI 异步依赖 UniTask，资源加载适配依赖 Dories YooAssetSystem。",
     "author": {
         "name": "Dories"
     },
@@ -16,12 +16,12 @@
     "samples": [
         {
             "displayName": "UI Test",
-            "description": "UI 面板打开、关闭、预加载与弹窗示例，对象池（ObjectPoolTest）预热、借出、回收示例，音效（AudioTest）音乐切换、音效、音量示例，以及事件（EventTest）发布订阅、R3 操作符、订阅生命周期示例。",
+            "description": "UI 面板打开、关闭、预加载与弹窗示例，对象池（ObjectPoolTest）预热、借出、回收示例，音效（AudioTest）音乐切换、音效、音量示例，事件（EventTest）发布订阅、R3 操作符、订阅生命周期示例，以及流程（ProcedureTest）Launch → Load → Game 与 UnityHFSM 游戏状态机示例。",
             "path": "Sample~"
         }
     ],
     "dependencies": {
         "com.dories.logging": "1.0.0",
-        "com.dories.fsm": "1.1.2"
+        "com.inspiaaa.unityhfsm": "2.3.0"
     }
 }
