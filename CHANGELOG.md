@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1] - 2026-12-07
+
+### Added
+
+- AI agent Skill `dories-gameframework`（`.agents/skills/dories-gameframework/SKILL.md`）：GameEntry 各系统用法、启动与补丁写法、UI 接口与会抛异常的情况、工程配置与修改框架时的约定；用 `npx skills add 13516093038/dories-framework` 安装。点开头的目录 Unity 不导入
+
 ## [1.2.0] - 2026-12-07
 
 ### Removed

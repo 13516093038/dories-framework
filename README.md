@@ -18,6 +18,16 @@ https://github.com/13516093038/dories-framework.git
 
 `Prefabs/GameEntry.prefab` 里的 `ObjectPool`、`Audio`、`Storage` 节点分别需要 `com.dories.objectpool`、`com.dories.audio`、`com.dories.storage`，不用可以删掉对应节点。
 
+## AI Skill
+
+仓库自带给 AI agent 用的 Skill（`.agents/skills/dories-gameframework/SKILL.md`），在使用方工程根目录执行：
+
+```bash
+npx skills add 13516093038/dories-framework
+```
+
+改了公开 API 时要同步更新这个 Skill。
+
 ## 程序集
 
 - `GameFramework.Runtime`：`Scripts/Runtime`
