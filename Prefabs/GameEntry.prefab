@@ -35,7 +35,6 @@ Transform:
   - {fileID: 2753257437891644158}
   - {fileID: 6816771300119757}
   - {fileID: 6636683937965881687}
-  - {fileID: 1192164748040852813}
   - {fileID: 7310045518266402102}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -55,52 +54,6 @@ MonoBehaviour:
   _timeScale: 1
   _gameProfileInfo: GameFramework.Runtime.GameBase.GameProfile.DefaultGameProfile
   _logSink: 
-  _procedures: []
-  _entranceProcedure: 
---- !u!1 &1053098767763819721
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1192164748040852813}
-  - component: {fileID: 4905302108008889992}
-  m_Layer: 0
-  m_Name: Event
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1192164748040852813
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1053098767763819721}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1908493097843874862}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4905302108008889992
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1053098767763819721}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fea5a4b295c474e75aa1062360e563d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1740017183805133550
 GameObject:
   m_ObjectHideFlags: 0
@@ -313,11 +266,13 @@ MonoBehaviour:
   _defaultFile: save.dat
   _flushInterval: 1
   _backupOnLoad: 1
+  _dataVersion: 0
   _provider:
     rid: -2
   _serializer:
     rid: -2
   _transforms: []
+  _migrations: []
   references:
     version: 2
     RefIds:

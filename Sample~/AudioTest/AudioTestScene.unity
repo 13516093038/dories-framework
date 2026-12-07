@@ -303,26 +303,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4545379473109003904, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: _entranceProcedure
-      value: GameFramework.Test.AudioTest.Scripts.AudioTestPatchProcedure
-      objectReference: {fileID: 0}
-    - target: {fileID: 4545379473109003904, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: _procedures.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4545379473109003904, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: _procedures.Array.data[0]
-      value: GameFramework.Test.AudioTest.Scripts.AudioTestPatchProcedure
-      objectReference: {fileID: 0}
-    - target: {fileID: 4545379473109003904, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: _procedures.Array.data[1]
-      value: GameFramework.Test.AudioTest.Scripts.AudioTestProcedure
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

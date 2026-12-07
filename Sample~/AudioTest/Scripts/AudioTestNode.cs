@@ -5,17 +5,38 @@ using UnityEngine;
 
 namespace GameFramework.Test.AudioTest.Scripts
 {
+    /// <summary>
+    /// 音效示例：Start 时跑补丁，完成后预加载高频音效再显示按钮。
+    /// </summary>
     public class AudioTestNode : MonoBehaviour
     {
         // 收集规则 AddressByFileName，地址即音频文件名
         private const string BgmA = "BgmA";
         private const string BgmB = "BgmB";
-        private const string Click = AudioTestProcedure.Click;
+        private const string Click = "Click";
 
         private GUIStyle _buttonStyle;
         private GUIStyle _labelStyle;
 
         private int _loopSoundId;
+        private bool _ready;
+
+        private void Start()
+        {
+            // 补丁属于项目业务（下载确认、失败重试等按需处理），框架不内置
+            GameEntry.Patch
+                .BuildNeedUpdateListener(downloader => downloader.StartDownload())
+                .BuildPatchCompleteListener(() =>
+                {
+                    GameEntry.Asset.SetDefaultPackage("DefaultPackage");
+                    // 高频音效预加载并常驻，避免首次播放的加载延迟
+                    GameEntry.Audio.PreloadAsync(Click, keepAlive: true).Forget();
+                    _ready = true;
+                })
+                .BuildPatchFailedListener(error => Debug.LogError($"Patch failed: {error}"))
+                .BuildPatchErrorListener(error => Debug.LogError($"Patch error: {error}"))
+                .StartPatch();
+        }
 
         private async UniTaskVoid StartLoop()
         {
@@ -25,7 +46,7 @@ namespace GameFramework.Test.AudioTest.Scripts
 
         private void OnGUI()
         {
-            if (GameEntry.Procedure?.CurrentProcedure is not AudioTestProcedure) return;
+            if (!_ready) return;
 
             if (_buttonStyle == null)
             {

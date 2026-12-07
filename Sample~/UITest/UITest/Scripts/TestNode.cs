@@ -5,14 +5,35 @@ using UnityEngine;
 
 namespace GameFramework.Test.UITest.Scripts
 {
+    /// <summary>
+    /// UI 示例：Start 时跑补丁，完成后初始化 UISystem 再显示按钮。
+    /// </summary>
     public class TestNode : MonoBehaviour
     {
         private GUIStyle _buttonStyle;
+        private bool _ready;
+
+        private void Start()
+        {
+            // 补丁属于项目业务（下载确认、失败重试等按需处理），框架不内置
+            GameEntry.Patch
+                .BuildNeedUpdateListener(downloader => downloader.StartDownload())
+                .BuildPatchCompleteListener(() =>
+                {
+                    GameEntry.Asset.SetDefaultPackage("DefaultPackage");
+                    // UISystem 勾了 Auto Init 时已初始化
+                    if (!GameEntry.UI.IsInit)
+                        GameEntry.UI.Init();
+                    _ready = true;
+                })
+                .BuildPatchFailedListener(error => Debug.LogError($"Patch failed: {error}"))
+                .BuildPatchErrorListener(error => Debug.LogError($"Patch error: {error}"))
+                .StartPatch();
+        }
 
         private void OnGUI()
         {
-            // 补丁、设默认包、UISystem.Init 由 UITestPatchProcedure 完成，进入本示例流程后才可用
-            if (GameEntry.Procedure?.CurrentProcedure is not UITestProcedure) return;
+            if (!_ready) return;
 
             if (_buttonStyle == null)
             {

@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0] - 2026-12-07
+
+### Removed
+
+- 框架内置流程（`GameFramework.Runtime.Procedure`、`GameEntry.Procedure`、GameEntry Inspector 的流程勾选与入口流程）及其测试；游戏流程交由项目自己管理：在场景里挂自己的脚本，`Start` 时各系统已就绪，可直接使用 `GameEntry.UI / Patch / Asset` 等
+- 对 `com.inspiaaa.unityhfsm` 的依赖
+- 事件系统：`GameEntry.Event`、`DORIES_EVENT_SUPPORT`、对 `com.dories.event` 的引用、`GameEntry` 预制体的 `Event` 节点，以及 `EventTest` 示例；需要事件总线的项目直接使用 `com.dories.event` 或其它方案
+
+### Changed
+
+- 示例改为由场景里各自的 `XxxTestNode` 在 `Start` 中跑补丁并开始，不再需要配置流程；`ProcedureTest` 示例改为用 UnityHFSM 自己管理流程的参考写法（`GameFlowSample`），需要工程自行安装 UnityHFSM
+
 ## [1.1.0] - 2026-12-06
 
 ### Changed
