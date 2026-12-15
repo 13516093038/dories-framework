@@ -85,7 +85,7 @@ public class GameLauncher : MonoBehaviour
 
 细节看对应包的 README。
 
-- **Asset**：`SetDefaultPackage(name)`；`await LoadAssetAsync<T>(address)`；`UnloadAsset(address)`；`LoadSceneAsync(...)`；`LoadRawFileTextAsync` / `LoadRawFileBytesAsync`。
+- **Asset**：`SetDefaultPackage(name)`；`var assetRef = await LoadAssetAsync<T>(address)`，资源在 `assetRef.Asset`，用完 `assetRef.Dispose()`（加载失败返回 null，不用释放）；`LoadSceneAsync(...)`；`LoadRawFileTextAsync` / `LoadRawFileBytesAsync`。
 - **ObjectPool**（key = 预制体地址）：`PrewarmAsync(key, count, keepAlive)`；`await SpawnAsync(key, position, rotation)`；`Despawn(go)`；`ReleasePool(key)` / `ReleaseUnused()`。
 - **Audio**：`PlayMusicAsync(location, fade)` / `StopMusic()`；`int id = await PlaySoundAsync(location)`、`PlaySoundAtAsync(location, position)`、`StopSound(id)`；高频音效 `PreloadAsync(location, keepAlive: true)`；`SetVolume` / `SetMute(AudioChannel.Music 或 Sound)`。
 - **Storage**：`Save(key, value, file)`、`Load(key, defaultValue, file)`、`TryLoad`、`HasKey`、`DeleteKey`、`Flush()`。
