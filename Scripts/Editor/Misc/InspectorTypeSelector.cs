@@ -50,20 +50,19 @@ namespace GameFramework.Editor.Misc
 
         public static List<Type> GetTypesByScanConfig(Type type)
         {
-            var typeNames = AssemblyScanConfig.GetConfig().AssemblyNames;
+            var assemblyNames = new HashSet<string>(AssemblyScanConfig.GetConfig().AssemblyNames);
             List<Type> gameProfiles = new List<Type>();
 
-            for (int i = 0; i < typeNames.Length; i++)
+            // 只扫已加载的程序集：配置里的程序集不存在时（例如工程里没有 Assets 根下的脚本，就不会生成 Assembly-CSharp）直接跳过。
+            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
-                Assembly assembly = Assembly.Load(typeNames[i]);
-                Type[] types = assembly.GetTypes();
+                if (!assemblyNames.Contains(assembly.GetName().Name))
+                    continue;
 
-                for (int j = 0; j < types.Length; j++)
+                foreach (Type t in assembly.GetTypes())
                 {
-                    if (type.IsAssignableFrom(types[j]) && !types[j].IsAbstract && !types[j].IsInterface)
-                    {
-                        gameProfiles.Add(assembly.GetTypes()[j]);
-                    }
+                    if (type.IsAssignableFrom(t) && !t.IsAbstract && !t.IsInterface)
+                        gameProfiles.Add(t);
                 }
             }
             return gameProfiles;

@@ -15,7 +15,7 @@
   }
 ],
 "dependencies": {
-  "com.dories.gameframework": "2.1.0",
+  "com.dories.gameframework": "2.1.1",
   "com.cysharp.unitask": "2.5.11",
   "com.dories.yooassetsystem": "2.0.0",
   "com.dories.objectpool": "1.0.0",

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.1] - 2026-12-16
+
+### Fixed
+
+- 工程里没有 `Assembly-CSharp`（脚本全在 asmdef 里，例如执行「初始化工程」之后）时，选中 GameEntry 反复报 `FileNotFoundException`：类型扫描改为只查已加载的程序集，配置里不存在的程序集直接跳过
+
 ## [2.1.0] - 2026-12-16
 
 ### Added
