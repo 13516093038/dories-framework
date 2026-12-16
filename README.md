@@ -16,7 +16,7 @@ https://github.com/13516093038/dories-framework.git
 - YooAssetSystem：`https://github.com/13516093038/dories-yooassetsystem.git#split/yooassetsystem`
 - `com.unity.ugui` 1.0.0
 
-`Prefabs/GameEntry.prefab` 里的 `ObjectPool`、`Audio`、`Storage` 节点分别需要 `com.dories.objectpool`、`com.dories.audio`、`com.dories.storage`，不用可以删掉对应节点。
+`Prefabs/GameEntry.prefab` 只带 UI 节点。对象池、音频、存档是可选包（`com.dories.objectpool`、`com.dories.audio`、`com.dories.storage`）：装上后，选中场景里的 GameEntry（或打开预制体编辑），在 Inspector 里点「添加 ObjectPool / Audio / Storage」生成对应子节点。
 
 ## AI Skill
 

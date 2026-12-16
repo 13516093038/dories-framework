@@ -117,6 +117,6 @@ description: >
 
 - 改 `.prefab` / `.unity` 走 Editor（`unity command`），不要手改 YAML。
 - 示例在 `Sample~`，Unity 不导入。要在 Editor 里跑就临时拷进 `Assets`，提交前删掉拷贝；不要把 `Sample~` 改名后提交。
-- 新系统做成独立的 `com.dories.*` 包：`IXxxProvider` + YooAsset 实现（Inspector 用 `[SerializeReference]` 选择）、可选 `packageName`、Play Mode 监视 Inspector、EditMode 测试、GameEntry 子节点、`Sample/` 场景。GameFramework 的 asmdef 用 versionDefines 定义 `DORIES_XXX_SUPPORT`，`GameEntry` 里用 `#if` 加静态属性。
+- 新系统做成独立的 `com.dories.*` 包：`IXxxProvider` + YooAsset 实现（Inspector 用 `[SerializeReference]` 选择）、可选 `packageName`、Play Mode 监视 Inspector、EditMode 测试、GameEntry 子节点、`Sample/` 场景。GameFramework 的 Runtime 和 Editor asmdef 都用 versionDefines 定义 `DORIES_XXX_SUPPORT`，`GameEntry` 里用 `#if` 加静态属性，`GameEntryInspector.DrawOptionalSystems` 里加「添加」按钮；节点不放进 `GameEntry.prefab`。
 - 框架里不放业务；不要为某一个功能的需要往 GameEntry 上加字段。
 - 改了公开 API：同步改本 skill（`SKILL.md` 和 `references/framework-api.md`）、`README.md`、`CHANGELOG.md`，并升 `package.json` 版本。

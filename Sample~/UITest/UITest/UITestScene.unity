@@ -510,63 +510,11 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1401814031}
-    - target: {fileID: 8731985640103528928, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: _prefabProvider
-      value: 1777085185442447362
-      objectReference: {fileID: 0}
-    - target: {fileID: 8731985640103528928, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: managedReferences[-2]
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8731985640103528928, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: managedReferences[1777085185442447361]
-      value: Dories.ObjectPool.Runtime Dories.ObjectPool.Runtime.YooAssetPrefabProvider
-      objectReference: {fileID: 0}
-    - target: {fileID: 8731985640103528928, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: managedReferences[1777085185442447362]
-      value: Dories.ObjectPool.Runtime Dories.ObjectPool.Runtime.YooAssetPrefabProvider
-      objectReference: {fileID: 0}
-    - target: {fileID: 8731985640103528928, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: managedReferences[1777085185442447361]._loader
-      value: 
-      objectReference: {fileID: 1486879914}
-    - target: {fileID: 8731985640103528928, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: managedReferences[1777085185442447362]._loader
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8731985640103528928, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: managedReferences[1777085185442447361]._packageName
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8731985640103528928, guid: 2a4be354c750846ce897ecb4a53304f5,
-        type: 3}
-      propertyPath: managedReferences[1777085185442447362]._packageName
-      value: 
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2a4be354c750846ce897ecb4a53304f5, type: 3}
---- !u!114 &1486879914 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4667478322710861581, guid: 2a4be354c750846ce897ecb4a53304f5,
-    type: 3}
-  m_PrefabInstance: {fileID: 1486879911}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d5ec48eff4674de3aaa492d9bdbebd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1640095269
 GameObject:
   m_ObjectHideFlags: 0

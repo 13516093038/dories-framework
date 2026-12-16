@@ -122,6 +122,66 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &615309270
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 615309271}
+  - component: {fileID: 615309272}
+  m_Layer: 0
+  m_Name: Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &615309271
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 615309270}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 913828499}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &615309272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 615309270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8d9d6f6f95794fd4991d205fab3147c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _musicVolume: 1
+  _soundVolume: 1
+  _musicMuted: 0
+  _soundMuted: 0
+  _musicMixerGroup: {fileID: 0}
+  _soundMixerGroup: {fileID: 0}
+  _maxSoundCount: 32
+  _clipIdleReleaseSeconds: 60
+  _releaseUnusedOnSceneUnloaded: 1
+  _clipProvider:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &781611132
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,9 +365,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1908493097843874862, guid: 2a4be354c750846ce897ecb4a53304f5,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 615309271}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2a4be354c750846ce897ecb4a53304f5, type: 3}
+--- !u!4 &913828499 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1908493097843874862, guid: 2a4be354c750846ce897ecb4a53304f5,
+    type: 3}
+  m_PrefabInstance: {fileID: 913828498}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1142475698
 GameObject:
   m_ObjectHideFlags: 0

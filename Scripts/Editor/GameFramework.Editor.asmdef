@@ -3,7 +3,10 @@
     "rootNamespace": "GameFramework.Editor",
     "references": [
         "GUID:ba2e3e3651d147bb97b6f7bceb3e73af",
-        "Dories.Logging.Runtime"
+        "Dories.Logging.Runtime",
+        "Dories.ObjectPool.Runtime",
+        "Dories.Audio.Runtime",
+        "Dories.Storage.Runtime"
     ],
     "includePlatforms": [
         "Editor"
@@ -14,6 +17,22 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.dories.objectpool",
+            "expression": "",
+            "define": "DORIES_OBJECTPOOL_SUPPORT"
+        },
+        {
+            "name": "com.dories.audio",
+            "expression": "",
+            "define": "DORIES_AUDIO_SUPPORT"
+        },
+        {
+            "name": "com.dories.storage",
+            "expression": "",
+            "define": "DORIES_STORAGE_SUPPORT"
+        }
+    ],
     "noEngineReferences": false
 }

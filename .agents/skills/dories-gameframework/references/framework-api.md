@@ -15,7 +15,7 @@
 | `GameEntry.Storage` | `StorageEntity` | `com.dories.storage` |
 | `GameEntry.GameProfileInfo` | `IGameProfileInfo` | 内置 |
 
-- 包不存在时属性不会编译出来（`#if DORIES_XXX_SUPPORT`）；预制体里删了对应节点则为 null。
+- 包不存在时属性不会编译出来（`#if DORIES_XXX_SUPPORT`）。预制体只带 UI 节点：ObjectPool / Audio / Storage 装包后在 GameEntry Inspector 点「添加」生成子节点，没有节点则属性为 null。
 - Unity 保证同次加载中所有 `Awake` 先于任何 `Start`：在自己脚本的 `Start` 里使用 `GameEntry.*` 是安全的，`Awake` 里不要用。
 - GameEntry Inspector 上的帧率和时间缩放会在 `Awake` 和运行时修改 Inspector 时写入 `Application.targetFrameRate` / `Time.timeScale`（时间缩放用于测试）。
 

@@ -2,6 +2,7 @@ using Dories.Logging;
 using GameFramework.Editor.Misc;
 using GameFramework.Runtime.GameBase.GameProfile;
 using UnityEditor;
+using UnityEngine;
 
 namespace GameFramework.Editor.CustomInspector
 {
@@ -29,6 +30,42 @@ namespace GameFramework.Editor.CustomInspector
             DrawGameProfiles();
             DrawLogSink();
             serializedObject.ApplyModifiedProperties();
+            DrawOptionalSystems();
+        }
+
+        /// <summary>
+        /// 已安装但 GameEntry 下还没有节点的可选系统，各给一个按钮新建子节点并挂上组件。
+        /// </summary>
+        private void DrawOptionalSystems()
+        {
+#if DORIES_OBJECTPOOL_SUPPORT
+            DrawAddSystem<Dories.ObjectPool.Runtime.GameObjectPoolEntity>("ObjectPool");
+#endif
+#if DORIES_AUDIO_SUPPORT
+            DrawAddSystem<Dories.Audio.Runtime.AudioEntity>("Audio");
+#endif
+#if DORIES_STORAGE_SUPPORT
+            DrawAddSystem<Dories.Storage.Runtime.StorageEntity>("Storage");
+#endif
+        }
+
+        private void DrawAddSystem<T>(string nodeName) where T : Component
+        {
+            var entry = (Component)target;
+            if (entry.GetComponentInChildren<T>(true) != null)
+                return;
+
+            // 预制体资源不能直接加子节点，要打开预制体或在场景实例上加
+            using (new EditorGUI.DisabledScope(PrefabUtility.IsPartOfPrefabAsset(entry)))
+            {
+                if (!GUILayout.Button($"添加 {nodeName}"))
+                    return;
+            }
+
+            var node = new GameObject(nodeName);
+            Undo.RegisterCreatedObjectUndo(node, $"Add {nodeName}");
+            Undo.SetTransformParent(node.transform, entry.transform, $"Add {nodeName}");
+            Undo.AddComponent<T>(node);
         }
 
         private void DrawGameProfiles()

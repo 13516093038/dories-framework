@@ -11,9 +11,11 @@
 ### Added
 
 - EditMode 测试 `Tests/Runtime`：界面加载失败的行为
+- GameEntry Inspector 对已安装但还没有节点的可选系统（ObjectPool、Audio、Storage）显示「添加」按钮，一键生成子节点
 
 ### Changed
 
+- `GameEntry.prefab` 只保留 UI 节点，去掉 `ObjectPool`、`Audio`、`Storage` 节点：没装这些包时不再出现 Missing Script。需要的项目在 Inspector 里点「添加」；示例场景 `ObjectPoolTest`、`AudioTest` 已自带对应节点。已有项目里引用的 GameEntry 预制体实例会失去这三个节点，升级后需在 Inspector 里重新添加
 - AI Skill `dories-gameframework` 重写：在框架用法之外加入团队开发方法论（基于《游戏编程模式》，结合 HybridCLR 与 Luban）——核心规则放在 `SKILL.md`，细节拆到 `references/`（框架 API、架构与启动链路、代码规范、模式速查、HybridCLR 与 Luban、老项目改造、新项目清单、示例片段）
 - Skill 的事件部分改为 `com.dories.event` 2.0 的写法（`GameEvent`、`Subscribe` + `DisposeOnDestroy`、`Enqueue`、可选的 `Acquire` 池），不再依赖 R3
 
