@@ -53,14 +53,14 @@ public int TakeDamage(int amount)
 // 组件级：C# event
 public event Action<int, int> HealthChanged;   // (current, max)
 
-// 跨系统：com.dories.event，消息类型在热更代码里用 class
+// 跨系统：com.dories.event，事件继承 GameEvent（class）
 _events.Publish(new EnemyKilled { EnemyId = config.Id, Position = transform.position });
-_events.Receive<EnemyKilled>().Subscribe(OnEnemyKilled).AddTo(this);
+_events.Subscribe<EnemyKilled>(OnEnemyKilled).DisposeOnDestroy(this);
 ```
 
 - `UnityEvent` 只用于需要在 Inspector 里配置响应的地方（按钮、过场）。不用字符串做事件名。
-- 事件处理里不要同步地再发同类事件（容易循环）。需要延后处理时用 R3 的 `.DelayFrame(1)`，或自己排队到下一帧。
-- 订阅和退订成对：R3 订阅用 `.AddTo(this)`；C# event 在相邻的 `OnEnable` / `OnDisable` 里 `+=` / `-=`。
+- 事件处理里不要同步地再发同类事件（容易循环）。在别人的遍历或回调中途发出的通知用 `Enqueue`，下一帧派发。
+- 订阅和退订成对：`EventEntity.Subscribe` 的句柄用 `.DisposeOnDestroy(this)` 或在 `OnDisable` 里 `Dispose`；C# event 在相邻的 `OnEnable` / `OnDisable` 里 `+=` / `-=`。
 
 ## 五、序列化与数据
 
@@ -122,7 +122,7 @@ private async UniTaskVoid InitializeAsync(CancellationToken ct)
 ## 九、提交前自检
 
 - [ ] 新增依赖符合 asmdef 方向，AOT 没有引用热更
-- [ ] 每个 `+=` 有 `-=`，每个 `Subscribe` 有 `AddTo` / `Dispose`
+- [ ] 每个 `+=` 有 `-=`，每个 `Subscribe` 的句柄会被 `Dispose`（`DisposeOnDestroy` 或手动）
 - [ ] 每个 `AssetRef` 有所有者并会被 `Dispose`
 - [ ] 没有新增单例、`Find*`、字符串事件
 - [ ] 公共 API 有多行式 XML 注释

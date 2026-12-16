@@ -49,7 +49,7 @@ Game.Launcher [AOT] ─ ─ ─ ─ ─ ─ ─ ─ ─ ─►  Game.Bootstrap.G
 [热更] Game.Bootstrap ──► Game.UI ──► Game.Gameplay ──► Game.Core [AOT，可选]
              │              │              │
              └──────────────┴──────────────┴──► Game.Config ──► Luban.Runtime [AOT]
-             └──────────────┴──────────────┴──► GameFramework / com.dories.* / UniTask / R3 / UnityHFSM [AOT]
+             └──────────────┴──────────────┴──► GameFramework / com.dories.* / UniTask / UnityHFSM [AOT]
 ```
 
 - **箭头只能往右**，由 asmdef 强制。`Gameplay` 不认识 `UI`；`Gameplay` 想通知 `UI` 就暴露事件或发事件。
@@ -96,7 +96,7 @@ GameMain.Start
 每个流程状态就是一个生命周期范围：
 
 1. **进入时只做编排**：创建本流程的服务和数据、发起加载、打开界面；玩法规则写在服务和系统里。
-2. **本流程拿到的东西都登记到一个可释放集合**（`AssetRef`、事件订阅、本流程创建的服务），退出时统一逆序释放。R3 的 `CompositeDisposable` 或一个 `List<IDisposable>` 都行。
+2. **本流程拿到的东西都登记到一个可释放集合**（`AssetRef`、事件订阅、本流程创建的服务），退出时统一逆序释放。一个按顺序记录的 `List<IDisposable>` 即可（写法见 `examples.md` 的 `FlowState`）。
 3. **服务先于场景**：场景物体会在 `Awake` / `OnEnable` 里取本流程的东西，所以先创建、再加载场景。
 4. **加载是异步的**，加载中可能被切走：用 `CancellationToken` 或在回调里检查状态还是不是当前流程。
 5. **流程间传数据用强类型**（目标流程的方法参数、会话对象），不用字符串黑板。
@@ -117,7 +117,7 @@ GameMain.Start
 | 距离 | 方式 | 例子 |
 |---|---|---|
 | 同一对象内 | 直接持有组件引用 | `Health` 调 `Animator` |
-| 父子 / 所属关系 | C# `event Action<T>`，或 R3 `ReactiveProperty<T>` | `Health.Changed` → `HealthBarView` |
+| 父子 / 所属关系 | C# `event Action<T>` | `Health.Changed` → `HealthBarView` |
 | 跨系统、互不认识 | `com.dories.event` 的 `EventEntity` | 敌人死亡 → 成就、任务、音效 |
 
 发送方和接收方在同一个功能模块里，就别用全局总线。事件里只放 id 和值，不放可能被销毁的对象引用。

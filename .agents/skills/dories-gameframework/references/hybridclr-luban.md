@@ -6,7 +6,7 @@
 |---|---|
 | 启动器 `Game.Launcher` | 配置 `Game.Config`（Luban 生成） |
 | Dories 框架（GameFramework、`com.dories.*`） | 玩法 `Game.Gameplay` |
-| 第三方：HybridCLR.Runtime、YooAsset、UniTask、R3、UnityHFSM、Luban.Runtime、Newtonsoft.Json | 界面 `Game.UI` |
+| 第三方：HybridCLR.Runtime、YooAsset、UniTask、UnityHFSM、Luban.Runtime、Newtonsoft.Json（以及项目用到的 R3 等） | 界面 `Game.UI` |
 | 项目自己确实稳定的基础设施 `Game.Core`（可选） | 入口与流程 `Game.Bootstrap` |
 
 1. **AOT 不能引用热更**。从 AOT 进入热更只有反射调用热更入口这一条路。
@@ -39,7 +39,8 @@ IL2CPP 打包时只为 AOT 代码里**实际出现过的**泛型实例生成原�
 在 Dories 栈里会碰到的地方：
 
 - **UniTask（影响最大）**：热更里每个 `async UniTask` 方法会生成一个 struct 状态机，`AsyncUniTaskMethodBuilder.Start<TStateMachine>` 拿它做泛型参数。只要热更代码写了 async，就要为 `UniTask.dll` 和 `mscorlib` 加载补充元数据。
-- **R3 / `com.dories.event`**：`Publish<T>` / `Receive<T>` 内部是 `Subject<T>`，订阅链上每个操作符（`Where`、`Select`、`Subscribe`）都是泛型。热更 struct 消息会让整条链走解释执行，依赖 R3 的补充元数据。**热更代码里的事件消息用 class**。
+- **`com.dories.event`**：事件必须继承 `GameEvent`（class），包里已在 AOT 预留了 `Subscribe` / `Publish` / `Enqueue` / `Acquire` 的 class 实例，热更事件类型直接共享原生代码，不需要为它加载补充元数据。
+- **R3**（项目自己用时）：`Subject<T>` 和订阅链上每个操作符都是泛型，热更 struct 会让整条链走解释执行并依赖 R3 的补充元数据；同样用 class。
 - **UnityHFSM**：`StateMachine<TOwnId, TStateId, TEvent>`。**状态 id 用 `string` 或 `Type`**，不用热更里定义的 enum。
 - **Storage / Newtonsoft.Json**：反射处理热更类型本身没问题，但反序列化 `List<热更 struct>`、`Dictionary<string, 热更类型>` 时会 `MakeGenericType` 构造 AOT 泛型，同样需要补充元数据；裁剪也可能删掉反射用到的成员，靠 link.xml 保留。
 - **MessagePipe、VContainer 等泛型 / DI 库**同理：纯 IL2CPP 下没问题（要显式注册每个消息类型），HybridCLR + 热更 struct 时整套走解释，DI 容器的 `MakeGenericType` 也依赖补充元数据。

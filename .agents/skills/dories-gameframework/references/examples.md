@@ -76,7 +76,7 @@ namespace Game.Launcher
         private const string DllRoot = "Assets/_Project/Res/HotUpdateDlls";
 
         // 来自 AOTGenericReferences.cs 的 PatchedAOTAssemblyList
-        private static readonly string[] MetadataDlls = { "mscorlib.dll", "System.dll", "System.Core.dll", "UniTask.dll", "R3.dll" };
+        private static readonly string[] MetadataDlls = { "mscorlib.dll", "System.dll", "System.Core.dll", "UniTask.dll" };
 
         // 按依赖顺序
         private static readonly string[] HotUpdateDlls = { "Game.Config.dll", "Game.Gameplay.dll", "Game.UI.dll", "Game.Bootstrap.dll" };
@@ -283,9 +283,9 @@ public sealed class BattleState : FlowState
 
 ```csharp
 /// <summary>
-/// 跨系统事件消息。热更代码里用 class：struct 会让 R3 整条订阅链走解释执行。
+/// 跨系统事件。继承 GameEvent（class）：热更代码共享 AOT 里预留的泛型实例。
 /// </summary>
-public sealed class EnemyKilled
+public sealed class EnemyKilled : GameEvent
 {
     public int EnemyId;
     public Vector3 Position;
@@ -445,7 +445,7 @@ public sealed class HealthBarView : MonoBehaviour
 }
 
 /// <summary>
-/// 分数：跨系统，订阅 EventEntity；AddTo(this) 随物体销毁退订。TMP 用 SetText 不分配。
+/// 分数：跨系统，订阅 EventEntity；DisposeOnDestroy(this) 随物体销毁退订。TMP 用 SetText 不分配。
 /// </summary>
 public sealed class ScorePanel : UIPanelEntity
 {
@@ -455,7 +455,7 @@ public sealed class ScorePanel : UIPanelEntity
     protected override void OnCreate(object userData)
     {
         var events = (EventEntity)userData;
-        events.Receive<EnemyKilled>().Subscribe(_ => _label.SetText("Score: {0}", ++_score)).AddTo(this);
+        events.Subscribe<EnemyKilled>(_ => _label.SetText("Score: {0}", ++_score)).DisposeOnDestroy(this);
     }
 }
 
@@ -554,7 +554,7 @@ public sealed class Wallet
     }
 }
 
-public sealed class ItemPurchased
+public sealed class ItemPurchased : GameEvent
 {
     public int ShopItemId;
     public int ItemId;

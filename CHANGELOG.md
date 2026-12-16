@@ -15,6 +15,7 @@
 ### Changed
 
 - AI Skill `dories-gameframework` 重写：在框架用法之外加入团队开发方法论（基于《游戏编程模式》，结合 HybridCLR 与 Luban）——核心规则放在 `SKILL.md`，细节拆到 `references/`（框架 API、架构与启动链路、代码规范、模式速查、HybridCLR 与 Luban、老项目改造、新项目清单、示例片段）
+- Skill 的事件部分改为 `com.dories.event` 2.0 的写法（`GameEvent`、`Subscribe` + `DisposeOnDestroy`、`Enqueue`、可选的 `Acquire` 池），不再依赖 R3
 
 ## [1.2.1] - 2026-12-07
 

@@ -123,16 +123,27 @@ GameEntry.ObjectPool.Despawn(go);                                    // 不要 D
 ## 事件（`com.dories.event`，独立包）
 
 ```csharp
-public sealed class GoldChanged { public int Gold; }        // 热更代码里用 class，原因见 hybridclr-luban.md
+public sealed class GoldChanged : GameEvent                 // 必须是 class，原因见 hybridclr-luban.md
+{
+    public int Gold;
+    public override void Clear() => Gold = 0;               // 只有 Acquire 取的实例回池时调用
+}
 
-_events.Publish(new GoldChanged { Gold = 100 });
-_events.Receive<GoldChanged>()
-    .Subscribe(e => _label.SetText("{0}", e.Gold))
-    .AddTo(this);                                            // 随对象销毁取消订阅
+_events.Subscribe<GoldChanged>(e => _label.SetText("{0}", e.Gold)).DisposeOnDestroy(this);
+_events.Publish(new GoldChanged { Gold = 100 });            // 立即派发
+_events.Enqueue(new GoldChanged { Gold = 100 });            // 下一帧派发
+
+var e = _events.Acquire<GoldChanged>();                     // 可选：从池里取，派发完自动回池
+e.Gold = 100;
+_events.Enqueue(e);
 ```
 
 - `EventEntity` 是 MonoBehaviour，挂在常驻对象上（例如项目自己的 GameEntry 预制体变体里加一个子节点），由项目自己的入口把引用交给使用方；GameFramework 不再提供 `GameEntry.Event`。
-- 模块内部的数据绑定直接用 R3 的 `ReactiveProperty<T>` / `Subject<T>`，跨模块、互不引用时才用 `EventEntity`。仅限主线程。
+- 事件按精确类型匹配（订阅基类收不到子类事件）；派发中订阅 / 退订是安全的；订阅者抛异常不影响其他订阅者。
+- `Enqueue` 在 `EventEntity` 下一次 Update 时派发，派发途中再排队的留到下一轮，适合在别人的遍历或回调中途发出的通知。
+- `Acquire` 取的实例派发完回池，之后不要再用；订阅者不要在回调之外持有事件对象。直接 `new` 的不进池。
+- `DisposeOnDestroy(this)` 依赖 `OnDestroy`，物体从未激活过时要自己 `Dispose` 句柄。
+- 跨模块、互不引用时才用 `EventEntity`；模块内部的数据绑定用 C# `event`（装了 R3 也可以用 `ReactiveProperty<T>`）。仅限主线程。
 
 ## 工程配置
 

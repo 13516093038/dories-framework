@@ -46,7 +46,7 @@ description: >
 | 频繁生成的物体 | `GameEntry.ObjectPool`（`GameObjectPoolEntity`，按资源地址分池） |
 | 音乐、音效 | `GameEntry.Audio`（`AudioEntity`） |
 | 存档 | `GameEntry.Storage`（`StorageEntity`） |
-| 跨系统事件 | `com.dories.event` 的 `EventEntity`（R3），独立包，不在 GameEntry 上 |
+| 跨系统事件 | `com.dories.event` 的 `EventEntity`（事件继承 `GameEvent`，不依赖 R3），独立包，不在 GameEntry 上 |
 | 游戏流程、玩法状态机 | UnityHFSM（OpenUPM `com.inspiaaa.unityhfsm`），参考 `Sample~/ProcedureTest/Scripts/GameFlowSample.cs` |
 | 配置 | Luban 生成代码 + 项目自己的静态入口 `Cfg.Tables` |
 
@@ -70,7 +70,7 @@ description: >
 - **框架包和稳定的基础设施在 AOT，业务全部热更。** AOT 不能引用热更；从 AOT 进入热更只有一条路：启动器反射调用热更入口。不确定放哪就放热更。
 - 热更代码**禁止** `[RuntimeInitializeOnLoadMethod]`（真机不调用）；**不依赖** `[DefaultExecutionOrder]` / Script Execution Order。初始化只走热更入口。
 - 挂热更脚本的预制体、场景只能放资源系统里（`GameEntry.Asset` 加载），不能放 `Resources/` 或 Build Settings 里的场景。Build Settings 只放启动场景。
-- 热更代码调用 AOT 泛型（UniTask、R3、UnityHFSM、框架的泛型 API）时注意泛型参数：热更里定义的 struct/enum 只能走解释执行且需要补充元数据。事件消息用 class，状态机 id 用 `string` / `Type`。新用到 AOT 泛型或第三方 API 后提醒执行 `HybridCLR/Generate/All`。详见 `hybridclr-luban.md`。
+- 热更代码调用 AOT 泛型（UniTask、UnityHFSM、R3、框架的泛型 API）时注意泛型参数：热更里定义的 struct/enum 只能走解释执行且需要补充元数据。事件继承 `GameEvent`（class），状态机 id 用 `string` / `Type`。新用到 AOT 泛型或第三方 API 后提醒执行 `HybridCLR/Generate/All`。详见 `hybridclr-luban.md`。
 
 ### Luban
 
