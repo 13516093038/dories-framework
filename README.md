@@ -20,7 +20,7 @@ https://github.com/13516093038/dories-framework.git
 
 ## AI Skill
 
-仓库自带给 AI agent 用的 Skill（`.agents/skills/dories-gameframework/SKILL.md`），在使用方工程根目录执行：
+仓库自带给 AI agent 用的 Skill（`.agents/skills/dories-gameframework/`）：框架用法，加上团队的开发方法论（架构、代码规范、HybridCLR 与 Luban、老项目改造、示例）。在使用方工程根目录执行：
 
 ```bash
 npx skills add 13516093038/dories-framework
