@@ -21,33 +21,53 @@
 
 ## 启动与补丁
 
+用 `StartPatchAsync`（`com.dories.yooassetsystem` 2.1.0+）：
+
 ```csharp
 public sealed class GameLauncher : MonoBehaviour
 {
     private void Start()
     {
-        GameEntry.Patch
-            .BuildNeedUpdateListener(downloader => downloader.StartDownload())
-            .BuildPatchCompleteListener(OnPatchComplete)
-            .BuildPatchFailedListener(error => Debug.LogError($"Patch failed: {error}"))
-            .BuildPatchErrorListener(error => Debug.LogError($"Patch error: {error}"))
-            .StartPatch();
+        StartAsync().Forget();
     }
 
-    private void OnPatchComplete()
+    private async UniTaskVoid StartAsync()
     {
+        try
+        {
+            await GameEntry.Patch.StartPatchAsync(destroyCancellationToken, ConfirmDownloadAsync);
+        }
+        catch (PatchFailedException e)
+        {
+            // 失败界面、重试属于项目：重试就是再调用一次 StartPatchAsync
+            Debug.LogError($"Patch failed: {e.Message}");
+            return;
+        }
+
         GameEntry.Asset.SetDefaultPackage("DefaultPackage");
         // UISystem 勾了 Auto Init 时已初始化
         if (!GameEntry.UI.IsInit)
             GameEntry.UI.Init();
         // 接入 HybridCLR 时：在这里加载补充元数据和热更 DLL，再反射调用热更入口，见 architecture.md
     }
+
+    // 有文件要下载时才调用：返回 true 开始下载，false 时 StartPatchAsync 抛 OperationCanceledException
+    private UniTask<bool> ConfirmDownloadAsync(PatchDownloader downloader, CancellationToken ct)
+    {
+        downloader.SetAllDownloadProgressChanged(args => Debug.Log($"{args.CurrentDownloadCount}/{args.TotalDownloadCount}"));
+        Debug.Log($"Need download {downloader.GetAllNeedDownloadSize()} bytes");
+        return UniTask.FromResult(true); // 换成项目自己的确认弹窗
+    }
 }
 ```
 
-- 监听器都要在 `StartPatch()` 之前设好；资源加载要等补丁完成、`SetDefaultPackage` 之后。
-- `PatchDownloader` 可查询下载大小 / 数量（`GetAllNeedDownloadSize`、`GetAllNeedDownloadCount`）并设置进度、完成、错误回调（`SetAllDownloadProgressChanged` 等），用来做"是否下载"确认和进度条。确认界面属于业务，写在项目里。
-- 示例里各 `XxxTestNode.Start` 就是这个写法。
+- 结果只看有没有异常：只有 PatchFailed 抛 `PatchFailedException`；PatchError（如清理缓存失败）只记警告，补丁照常完成。
+- 取消（`ct` 取消或确认回调返回 false）抛 `OperationCanceledException`，正在进行的下载会被 `CancelDownload` 停掉。`UniTaskVoid` 会吞掉取消异常，物体销毁时不用 catch。
+- 不管怎么结束都会复位，直接再调用 `StartPatchAsync` 就是重试；进行中再调用抛 `InvalidOperationException`。
+- 确认回调为 null 时直接下载；没有文件要下载时不调用。确认时下载器已构建好，可查询 `GetAllNeedDownloadSize` / `GetAllNeedDownloadCount`、订阅进度（`SetAllDownloadProgressChanged`、按包的 `DownloadProgressChangedEventArgs` 等）。确认界面、失败界面属于业务，写在项目里。
+- `StartPatchAsync` 不使用 `BuildNeedUpdateListener` 和 Inspector 的 Is Auto Download；`BuildPatchComplete/Failed/ErrorListener` 设了仍会触发。旧的回调式写法（`BuildXxxListener` + `StartPatch()`）仍可用，新代码不要再用。
+- 资源加载要等补丁完成、`SetDefaultPackage` 之后。
+- 示例里各 `XxxTestNode.StartAsync` 就是这个写法。
 
 ## UI
 

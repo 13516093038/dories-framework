@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2.1] - 2026-12-16
+
+### Changed
+
+- 示例 `AudioTestNode` / `TestNode` / `ObjectPoolTestNode`、README 和 Skill（`framework-api.md`「启动与补丁」、`examples.md` 启动器）改用 `await GameEntry.Patch.StartPatchAsync(ct)`，需要 `com.dories.yooassetsystem` 2.1.0+
+
 ## [2.2.0] - 2026-12-16
 
 ### Added

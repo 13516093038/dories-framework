@@ -1,3 +1,5 @@
+using Cysharp.Threading.Tasks;
+using Dories.YooAssetSystem.Runtime.Patch;
 using GameFramework.Runtime.GameBase;
 using GameFramework.Runtime.UI;
 using GameFramework.Test.UITest.Scripts.Panels;
@@ -15,20 +17,27 @@ namespace GameFramework.Test.UITest.Scripts
 
         private void Start()
         {
-            // 补丁属于项目业务（下载确认、失败重试等按需处理），框架不内置
-            GameEntry.Patch
-                .BuildNeedUpdateListener(downloader => downloader.StartDownload())
-                .BuildPatchCompleteListener(() =>
-                {
-                    GameEntry.Asset.SetDefaultPackage("DefaultPackage");
-                    // UISystem 勾了 Auto Init 时已初始化
-                    if (!GameEntry.UI.IsInit)
-                        GameEntry.UI.Init();
-                    _ready = true;
-                })
-                .BuildPatchFailedListener(error => Debug.LogError($"Patch failed: {error}"))
-                .BuildPatchErrorListener(error => Debug.LogError($"Patch error: {error}"))
-                .StartPatch();
+            StartAsync().Forget();
+        }
+
+        private async UniTaskVoid StartAsync()
+        {
+            // 补丁属于项目业务（下载确认、失败重试等按需处理），框架不内置；物体销毁时取消补丁
+            try
+            {
+                await GameEntry.Patch.StartPatchAsync(destroyCancellationToken);
+            }
+            catch (PatchFailedException e)
+            {
+                Debug.LogError($"Patch failed: {e.Message}");
+                return;
+            }
+
+            GameEntry.Asset.SetDefaultPackage("DefaultPackage");
+            // UISystem 勾了 Auto Init 时已初始化
+            if (!GameEntry.UI.IsInit)
+                GameEntry.UI.Init();
+            _ready = true;
         }
 
         private void OnGUI()

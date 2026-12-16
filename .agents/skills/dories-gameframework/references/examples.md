@@ -62,6 +62,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using Cysharp.Threading.Tasks;
+using Dories.YooAssetSystem.Runtime.Patch;
 using GameFramework.Runtime.GameBase;
 using HybridCLR;
 using UnityEngine;
@@ -83,15 +84,23 @@ namespace Game.Launcher
 
         private void Start()
         {
-            GameEntry.Patch
-                .BuildNeedUpdateListener(downloader => downloader.StartDownload())
-                .BuildPatchCompleteListener(() => EnterHotUpdateAsync().Forget())
-                .BuildPatchFailedListener(error => Debug.LogError($"Patch failed: {error}"))
-                .StartPatch();
+            StartAsync().Forget();
         }
 
-        private async UniTaskVoid EnterHotUpdateAsync()
+        private async UniTaskVoid StartAsync()
         {
+            try
+            {
+                // 要确认下载时传第二个参数，见 framework-api.md「启动与补丁」
+                await GameEntry.Patch.StartPatchAsync(destroyCancellationToken);
+            }
+            catch (PatchFailedException e)
+            {
+                // 失败界面、重试属于项目：重试就是再调用一次 StartPatchAsync
+                Debug.LogError($"Patch failed: {e.Message}");
+                return;
+            }
+
             GameEntry.Asset.SetDefaultPackage("DefaultPackage");
 
             foreach (var dll in MetadataDlls)

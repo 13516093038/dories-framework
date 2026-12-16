@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using Dories.ObjectPool.Runtime;
+using Dories.YooAssetSystem.Runtime.Patch;
 using GameFramework.Runtime.GameBase;
 using UnityEngine;
 
@@ -19,19 +20,26 @@ namespace GameFramework.Test.ObjectPoolTest.Scripts
 
         private void Start()
         {
-            // 补丁属于项目业务（下载确认、失败重试等按需处理），框架不内置
-            GameEntry.Patch
-                .BuildNeedUpdateListener(downloader => downloader.StartDownload())
-                .BuildPatchCompleteListener(() =>
-                {
-                    GameEntry.Asset.SetDefaultPackage("DefaultPackage");
-                    // 预热 20 个，keepAlive 后不参与空闲释放
-                    GameEntry.ObjectPool.PrewarmAsync(BulletKey, 20, keepAlive: true).Forget();
-                    _ready = true;
-                })
-                .BuildPatchFailedListener(error => Debug.LogError($"Patch failed: {error}"))
-                .BuildPatchErrorListener(error => Debug.LogError($"Patch error: {error}"))
-                .StartPatch();
+            StartAsync().Forget();
+        }
+
+        private async UniTaskVoid StartAsync()
+        {
+            // 补丁属于项目业务（下载确认、失败重试等按需处理），框架不内置；物体销毁时取消补丁
+            try
+            {
+                await GameEntry.Patch.StartPatchAsync(destroyCancellationToken);
+            }
+            catch (PatchFailedException e)
+            {
+                Debug.LogError($"Patch failed: {e.Message}");
+                return;
+            }
+
+            GameEntry.Asset.SetDefaultPackage("DefaultPackage");
+            // 预热 20 个，keepAlive 后不参与空闲释放
+            GameEntry.ObjectPool.PrewarmAsync(BulletKey, 20, keepAlive: true).Forget();
+            _ready = true;
         }
 
         private async UniTaskVoid Fire(int count)

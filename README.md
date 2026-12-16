@@ -75,22 +75,31 @@ Package Manager 中导入 **UI Test**。示例在 `Sample~`，未导入时不参
 ## 内容
 
 - **GameEntry**：跨场景常驻（重复的会被销毁），应用帧率与时间缩放，创建 `IGameProfileInfo`，并静态暴露各系统：`GameEntry.UI / Asset / Patch / ObjectPool / Audio / Storage`（对应包存在时才有）。
-- **游戏流程**：框架不内置流程系统，由项目自己管理。各系统在 GameEntry 及其子节点的 `Awake` 中就绪，Unity 保证同次加载中所有 `Awake` 先于任何 `Start`，所以在场景里挂一个自己的脚本，在 `Start` 里开始即可；之后用 UniTask、状态机（如 UnityHFSM，参考示例 `ProcedureTest`）还是别的方式推进，由项目决定。补丁、登录等业务也由项目自己写，可参考示例里各 `XxxTestNode` 的 `Start`：
+- **游戏流程**：框架不内置流程系统，由项目自己管理。各系统在 GameEntry 及其子节点的 `Awake` 中就绪，Unity 保证同次加载中所有 `Awake` 先于任何 `Start`，所以在场景里挂一个自己的脚本，在 `Start` 里开始即可；之后用 UniTask、状态机（如 UnityHFSM，参考示例 `ProcedureTest`）还是别的方式推进，由项目决定。补丁、登录等业务也由项目自己写，可参考示例里各 `XxxTestNode` 的 `StartAsync`（`GameEntry.Patch.StartPatchAsync` 需要 `com.dories.yooassetsystem` 2.1.0+）：
 
 ```csharp
 public class GameLauncher : MonoBehaviour
 {
     private void Start()
     {
-        GameEntry.Patch
-            .BuildNeedUpdateListener(downloader => downloader.StartDownload())
-            .BuildPatchCompleteListener(() =>
-            {
-                GameEntry.Asset.SetDefaultPackage("DefaultPackage");
-                GameEntry.Audio.PlayMusicAsync("MenuBgm").Forget();
-                GameEntry.UI.OpenPanelAsync<MenuPanel>(UIGroup.Main);
-            })
-            .StartPatch();
+        StartAsync().Forget();
+    }
+
+    private async UniTaskVoid StartAsync()
+    {
+        try
+        {
+            await GameEntry.Patch.StartPatchAsync(destroyCancellationToken);
+        }
+        catch (PatchFailedException e)
+        {
+            Debug.LogError($"Patch failed: {e.Message}");
+            return;
+        }
+
+        GameEntry.Asset.SetDefaultPackage("DefaultPackage");
+        GameEntry.Audio.PlayMusicAsync("MenuBgm").Forget();
+        GameEntry.UI.OpenPanelAsync<MenuPanel>(UIGroup.Main);
     }
 }
 ```
