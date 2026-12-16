@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2.0] - 2026-12-16
+
+### Added
+
+- 「初始化工程」把包里的 dories-gameframework Skill 复制到工程根目录的 `.claude/skills/` 和 `.agents/skills/`，每次覆盖为包里的版本；目标是软链接时跳过
+
 ## [2.1.1] - 2026-12-16
 
 ### Fixed

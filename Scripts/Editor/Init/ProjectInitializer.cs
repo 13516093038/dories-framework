@@ -12,7 +12,7 @@ namespace GameFramework.Editor.Init
 {
     /// <summary>
     /// Dories/初始化工程：按 dories-gameframework Skill 的目录约定建目录、asmdef、Launch 场景和 Launcher / GameMain 模板。
-    /// 已存在的文件和场景一律跳过，可以重复执行；HybridCLR、Luban、YooAsset 收集器由项目自己配置。
+    /// 已存在的文件和场景一律跳过（Skill 除外，每次覆盖），可以重复执行；HybridCLR、Luban、YooAsset 收集器由项目自己配置。
     /// </summary>
     public static class ProjectInitializer
     {
@@ -22,6 +22,7 @@ namespace GameFramework.Editor.Init
         private const string GameEntryPrefabGuid = "2a4be354c750846ce897ecb4a53304f5";
         private const string LauncherTypeName = "Game.Launcher.Launcher, Game.Launcher";
         private const string PendingKey = "Dories.ProjectInitializer.PendingLauncher";
+        private const string SkillName = "dories-gameframework";
 
         private static readonly string[] Folders =
         {
@@ -46,8 +47,9 @@ namespace GameFramework.Editor.Init
             const string message =
                 "将在 Assets/_Project 下创建目录、asmdef（Game.Launcher / Config / Gameplay / UI / Bootstrap / Editor / Tests.EditMode）、" +
                 "Launch 场景（GameEntry + Launcher）和 Launcher / GameMain 模板；\n" +
-                "Build Settings 里 Launch 放第一位，其它场景取消勾选；序列化设为 Force Text，meta 文件可见。\n\n" +
-                "已存在的文件会跳过。";
+                "Build Settings 里 Launch 放第一位，其它场景取消勾选；序列化设为 Force Text，meta 文件可见；\n" +
+                "把 dories-gameframework Skill 复制到工程根目录的 .claude/skills 和 .agents/skills。\n\n" +
+                "已存在的文件会跳过；Skill 每次覆盖为包里的版本。";
             if (!EditorUtility.DisplayDialog("初始化工程", message, "初始化", "取消"))
                 return;
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
@@ -79,6 +81,7 @@ namespace GameFramework.Editor.Init
 
             CreateLaunchScene();
             PutSceneFirstInBuild();
+            CopySkill();
 
             // 新脚本要等编译完才能挂到场景上；已经编译过（重复执行）就立即挂
             SessionState.SetBool(PendingKey, true);
@@ -123,6 +126,47 @@ namespace GameFramework.Editor.Init
         {
             if (!File.Exists(path))
                 File.WriteAllText(path, content);
+        }
+
+        /// <summary>
+        /// 把包里的 dories-gameframework Skill 复制到工程根目录的 .claude/skills 和 .agents/skills，每次覆盖成包里的版本。
+        /// 目标是软链接时跳过，不动项目自己的链接方式。
+        /// </summary>
+        private static void CopySkill()
+        {
+            // Path.GetFullPath 能把 Packages/ 下的虚拟路径解析成 PackageCache 里的实际路径
+            string prefabPath = AssetDatabase.GUIDToAssetPath(GameEntryPrefabGuid);
+            if (string.IsNullOrEmpty(prefabPath))
+                return;
+            string packageRoot = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(prefabPath)));
+            string source = Path.Combine(packageRoot, ".agents", "skills", SkillName);
+            if (!Directory.Exists(source))
+            {
+                Debug.LogWarning($"[ProjectInitializer] 包里没有 Skill：{source}");
+                return;
+            }
+
+            string projectRoot = Path.GetDirectoryName(Application.dataPath);
+            foreach (var dir in new[] { ".claude", ".agents" })
+            {
+                string target = Path.Combine(projectRoot, dir, "skills", SkillName);
+                if (Directory.Exists(target))
+                {
+                    if (new DirectoryInfo(target).Attributes.HasFlag(FileAttributes.ReparsePoint))
+                        continue;
+                    Directory.Delete(target, true);
+                }
+                CopyDirectory(source, target);
+            }
+        }
+
+        private static void CopyDirectory(string source, string target)
+        {
+            Directory.CreateDirectory(target);
+            foreach (var file in Directory.GetFiles(source))
+                File.Copy(file, Path.Combine(target, Path.GetFileName(file)));
+            foreach (var dir in Directory.GetDirectories(source))
+                CopyDirectory(dir, Path.Combine(target, Path.GetFileName(dir)));
         }
 
         private static void CreateLaunchScene()

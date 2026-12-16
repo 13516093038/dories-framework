@@ -7,7 +7,7 @@
 - [ ] Project Settings → Editor：Asset Serialization **Force Text**，Version Control **Visible Meta Files**（初始化菜单会设置）
 - [ ] 安装 Dories：全部从 OpenUPM 装（scopes 写 `com.dories`、`com.cysharp.unitask`、`com.tuyoogame.yooasset`、`com.inspiaaa.unityhfsm`，片段见 GameFramework README）——GameFramework + UniTask + `com.dories.yooassetsystem`（自动带 YooAsset）；按需 `com.dories.objectpool` / `audio` / `storage` / `event`；UnityHFSM `com.inspiaaa.unityhfsm`
 - [ ] `npx skills add 13516093038/dories-framework` 装本 skill；项目根目录 CLAUDE.md 写项目特有约定（见文末）
-- [ ] 菜单 **Dories → 初始化工程**：生成 `architecture.md` 的目录和 asmdef（Launcher（AOT）/ Config / Gameplay / UI / Bootstrap（热更）/ Editor / Tests）、Launch 场景、Launcher / GameMain 模板，并设好 Force Text 与可见 meta
+- [ ] 菜单 **Dories → 初始化工程**：生成 `architecture.md` 的目录和 asmdef（Launcher（AOT）/ Config / Gameplay / UI / Bootstrap（热更）/ Editor / Tests）、Launch 场景、Launcher / GameMain 模板，设好 Force Text 与可见 meta，并把本 Skill 复制到 `.claude/skills/` 和 `.agents/skills/`
 - [ ] 安装 Input System，Active Input Handling 设为 Input System Package
 - [ ] 安装 HybridCLR，`HybridCLR/Installer`；Scripting Backend 设为 IL2CPP
 - [ ] 建 YooAsset 收集器配置（全工程一份），`Res/` 下各目录加收集器

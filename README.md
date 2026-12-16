@@ -15,7 +15,7 @@
   }
 ],
 "dependencies": {
-  "com.dories.gameframework": "2.1.1",
+  "com.dories.gameframework": "2.2.0",
   "com.cysharp.unitask": "2.5.11",
   "com.dories.yooassetsystem": "2.0.0",
   "com.dories.objectpool": "1.0.0",
@@ -40,12 +40,13 @@
 - `Scenes/Launch.unity`：GameEntry 预制体 + Launcher，放在 Build Settings 第一位（其它场景取消勾选）
 - `Launcher`（AOT）和 `GameMain`（热更入口）模板：直接 Play 即可走通 Launcher → 反射调用 `GameMain.Run`
 - 序列化设为 Force Text，meta 文件可见
+- 把包里的 AI Skill 复制到工程根目录的 `.claude/skills/` 和 `.agents/skills/`（每次覆盖成包里的版本；目标是软链接时跳过）
 
-已存在的文件会跳过，可以重复执行。HybridCLR、YooAsset 收集器、Luban 由项目自己接，清单见 Skill 的 `references/new-project.md`。
+已存在的文件会跳过（Skill 除外），可以重复执行；升级框架后再点一次即可同步 Skill。HybridCLR、YooAsset 收集器、Luban 由项目自己接，清单见 Skill 的 `references/new-project.md`。
 
 ## AI Skill
 
-仓库自带给 AI agent 用的 Skill（`.agents/skills/dories-gameframework/`）：框架用法，加上团队的开发方法论（架构、代码规范、HybridCLR 与 Luban、老项目改造、示例）。在使用方工程根目录执行：
+仓库自带给 AI agent 用的 Skill（`.agents/skills/dories-gameframework/`）：框架用法，加上团队的开发方法论（架构、代码规范、HybridCLR 与 Luban、老项目改造、示例）。执行「初始化工程」会自动复制到工程里；也可以在使用方工程根目录执行：
 
 ```bash
 npx skills add 13516093038/dories-framework
