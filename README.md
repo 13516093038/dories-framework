@@ -32,6 +32,17 @@
 
 `Prefabs/GameEntry.prefab` 只带 UI 节点。对象池、音频、存档是可选包（`com.dories.objectpool`、`com.dories.audio`、`com.dories.storage`）：装上后，选中场景里的 GameEntry（或打开预制体编辑），在 Inspector 里点「添加 ObjectPool / Audio / Storage」生成对应子节点。
 
+## 初始化工程
+
+新工程装好包后，点菜单 **Dories → 初始化工程**，按 AI Skill 里的目录约定一键生成：
+
+- `Assets/_Project/` 下的目录（Scripts / Res / Art / Scenes / Settings）和 asmdef：`Game.Launcher`（AOT）、`Game.Config` / `Gameplay` / `UI` / `Bootstrap`（热更）、`Game.Editor`、`Game.Tests.EditMode`；只引用工程里已安装的框架和第三方程序集
+- `Scenes/Launch.unity`：GameEntry 预制体 + Launcher，放在 Build Settings 第一位（其它场景取消勾选）
+- `Launcher`（AOT）和 `GameMain`（热更入口）模板：直接 Play 即可走通 Launcher → 反射调用 `GameMain.Run`
+- 序列化设为 Force Text，meta 文件可见
+
+已存在的文件会跳过，可以重复执行。HybridCLR、YooAsset 收集器、Luban 由项目自己接，清单见 Skill 的 `references/new-project.md`。
+
 ## AI Skill
 
 仓库自带给 AI agent 用的 Skill（`.agents/skills/dories-gameframework/`）：框架用法，加上团队的开发方法论（架构、代码规范、HybridCLR 与 Luban、老项目改造、示例）。在使用方工程根目录执行：

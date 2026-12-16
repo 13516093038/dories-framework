@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- 菜单 **Dories → 初始化工程**：按 Skill 的目录约定生成 `Assets/_Project` 目录、各 asmdef、Launch 场景（GameEntry + Launcher）和 Launcher / GameMain 模板，设置 Force Text 与可见 meta；已存在的文件跳过
+
 ## [2.0.0] - 2026-12-16
 
 - 发布到 OpenUPM，README 安装方式改为 scoped registry（Git URL 安装无法解析 `com.dories.logging` 依赖）

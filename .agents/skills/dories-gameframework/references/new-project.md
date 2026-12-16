@@ -4,10 +4,10 @@
 
 - [ ] LTS 版本建项目，选渲染管线（多数用 URP）
 - [ ] git + Unity `.gitignore` + Git LFS（`*.psd *.fbx *.wav *.png` 等）
-- [ ] Project Settings → Editor：Asset Serialization **Force Text**，Version Control **Visible Meta Files**
+- [ ] Project Settings → Editor：Asset Serialization **Force Text**，Version Control **Visible Meta Files**（初始化菜单会设置）
 - [ ] 安装 Dories：全部从 OpenUPM 装（scopes 写 `com.dories`、`com.cysharp.unitask`、`com.tuyoogame.yooasset`、`com.inspiaaa.unityhfsm`，片段见 GameFramework README）——GameFramework + UniTask + `com.dories.yooassetsystem`（自动带 YooAsset）；按需 `com.dories.objectpool` / `audio` / `storage` / `event`；UnityHFSM `com.inspiaaa.unityhfsm`
 - [ ] `npx skills add 13516093038/dories-framework` 装本 skill；项目根目录 CLAUDE.md 写项目特有约定（见文末）
-- [ ] 按 `architecture.md` 建目录和 asmdef：Launcher（AOT）/ Config / Gameplay / UI / Bootstrap（热更）/ Editor / Tests
+- [ ] 菜单 **Dories → 初始化工程**：生成 `architecture.md` 的目录和 asmdef（Launcher（AOT）/ Config / Gameplay / UI / Bootstrap（热更）/ Editor / Tests）、Launch 场景、Launcher / GameMain 模板，并设好 Force Text 与可见 meta
 - [ ] 安装 Input System，Active Input Handling 设为 Input System Package
 - [ ] 安装 HybridCLR，`HybridCLR/Installer`；Scripting Backend 设为 IL2CPP
 - [ ] 建 YooAsset 收集器配置（全工程一份），`Res/` 下各目录加收集器
@@ -15,7 +15,7 @@
 
 ## 第 2–3 天：启动链路
 
-- [ ] `Launch.unity`：GameEntry 预制体 + Launcher；Build Settings 只放它
+- [ ] `Launch.unity`：GameEntry 预制体 + Launcher；Build Settings 只放它（初始化菜单已生成，这里补全 Launcher 的补丁与 DLL 加载）
 - [ ] Launcher（AOT）：补丁 → `SetDefaultPackage` → 补充元数据 → 加载热更 DLL → 反射调用热更入口；编辑器快速启动开关
 - [ ] 热更入口 `GameMain.Start`：`Cfg.Initialize`、建流程状态机（UnityHFSM）、驱动它的常驻 MonoBehaviour
 - [ ] `Config/Extensions/Cfg.cs` 静态入口（写法见 `examples.md`）
