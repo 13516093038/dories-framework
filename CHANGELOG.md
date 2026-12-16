@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- 界面资源加载失败时卡在"加载中"：之前 `Instantiate(null)` 抛出后界面永远是加载中，回调和 `await` 不返回，之后再打开都被忽略，弹窗队列停住。现在打 Error 日志、回调 null、撤掉加载记录，弹窗队列接着弹下一个
+- 预加载失败时回调完成并撤掉预加载记录，不再对失败的加载调用 `UnloadAsset`
+- `DoriesResourceProvider` 改为持有 `AssetRef` 句柄，关闭界面不再强制卸载别人也在用的资源
+
+### Added
+
+- EditMode 测试 `Tests/Runtime`：界面加载失败的行为
+
 ## [1.2.1] - 2026-12-07
 
 ### Added

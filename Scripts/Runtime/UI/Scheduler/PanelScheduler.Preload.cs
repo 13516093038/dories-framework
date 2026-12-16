@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Dories.Logging;
 using UnityEngine;
 
 namespace GameFramework.Runtime.UI
@@ -45,6 +46,18 @@ namespace GameFramework.Runtime.UI
             {
                 _resourceProvider.LoadAssetAsync<GameObject>(_panelAddressResolver.Resolve(panelType), (asset) =>
                 {
+                    // 加载失败没有拿到引用，不能 Unload；撤掉预加载记录，之后打开会重新加载
+                    if (asset == null)
+                    {
+                        if (!request.Cancelled)
+                            _preloadPanels.Remove(panelType);
+                        Log.Error("UISystem", $"Panel {panelType.Name} preload failed");
+                        // 等这次预加载的打开请求走打开的失败流程；预加载回调照常调用，避免 await 一直挂着
+                        request.OnComplete?.Invoke(null);
+                        onComplete?.Invoke();
+                        return;
+                    }
+
                     if (request.Cancelled || !_preloadPanels.ContainsKey(panelType))
                     {
                         _resourceProvider.UnloadAsset(_panelAddressResolver.Resolve(panelType), asset);

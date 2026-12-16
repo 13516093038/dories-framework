@@ -139,19 +139,29 @@ namespace GameFramework.Runtime.UI
 
                 void Show(GameObject prefab)
                 {
-                    var instance = UnityEngine.Object.Instantiate(prefab);
-                    instance.SetActive(true);
-                    var panelEntity = instance.GetComponent<UIPanelEntity>();
-                    AddPanelLayerSetting(panelEntity, group, layerPriority);
-                    panelInfo.Entity = panelEntity;
-                    panelInfo.Status = PanelStatus.Active;
-                    panelEntity.OnCreate(userData);
-                    panelEntity.OnOpen(userData);
-
-                    if (openByPopup)
+                    UIPanelEntity panelEntity = null;
+                    if (prefab == null)
                     {
-                        panelEntity._openByPopup = true;
-                        panelEntity.OnPopupOpen(userData);
+                        // 加载失败：撤掉"加载中"记录，之后还能重新打开；回调拿到 null
+                        _panels.Remove(panelType);
+                        Log.Error("UISystem", $"Panel {panelType.Name} load failed");
+                    }
+                    else
+                    {
+                        var instance = UnityEngine.Object.Instantiate(prefab);
+                        instance.SetActive(true);
+                        panelEntity = instance.GetComponent<UIPanelEntity>();
+                        AddPanelLayerSetting(panelEntity, group, layerPriority);
+                        panelInfo.Entity = panelEntity;
+                        panelInfo.Status = PanelStatus.Active;
+                        panelEntity.OnCreate(userData);
+                        panelEntity.OnOpen(userData);
+
+                        if (openByPopup)
+                        {
+                            panelEntity._openByPopup = true;
+                            panelEntity.OnPopupOpen(userData);
+                        }
                     }
 
                     onComplete?.Invoke(panelEntity);
@@ -159,6 +169,10 @@ namespace GameFramework.Runtime.UI
                     var waiting = panelInfo.OnLoaded;
                     panelInfo.OnLoaded = null;
                     waiting?.Invoke(panelEntity);
+
+                    // 弹窗没打开就不会有关闭来推进队列，接着弹下一个
+                    if (panelEntity == null && openByPopup)
+                        PopupNextPanel();
                 }
 
                 if (_preloadPanels.TryGetValue(panelType, out var request))

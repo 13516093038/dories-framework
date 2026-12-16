@@ -79,6 +79,8 @@ public class GameLauncher : MonoBehaviour
 
 会抛 `InvalidOperationException` 的情况：UISystem 未 `Init` 就调用（`IsPanelOpen` 除外，返回 false）；关闭未打开的界面（先 `IsPanelOpen` 判断）；预加载已加载的界面；同一界面重复 `AddPopUpPanel`；重复 `StartPopupPanel`；弹窗队列里遇到已打开的界面。普通 `OpenPanelAsync` 重复打开不会抛，只打警告并返回同一个界面。
 
+界面资源加载失败时不抛异常：打 Error 日志，打开回调和 `await` 拿到 null（先判空），之后可以重新打开；预加载失败也会回调完成；弹窗队列里某个界面加载失败会接着弹下一个。
+
 关闭的界面在 Inspector 的 Auto Release 开启时，超过 Auto Release Time（默认 60 秒）自动释放。
 
 ## 其它系统常用调用
