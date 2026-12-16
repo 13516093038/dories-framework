@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [2.0.0] - 2026-12-16
+
+- 发布到 OpenUPM，README 安装方式改为 scoped registry（Git URL 安装无法解析 `com.dories.logging` 依赖）
 
 ### Fixed
 

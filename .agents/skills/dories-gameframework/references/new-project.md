@@ -5,7 +5,7 @@
 - [ ] LTS 版本建项目，选渲染管线（多数用 URP）
 - [ ] git + Unity `.gitignore` + Git LFS（`*.psd *.fbx *.wav *.png` 等）
 - [ ] Project Settings → Editor：Asset Serialization **Force Text**，Version Control **Visible Meta Files**
-- [ ] 安装 Dories：GameFramework（Git URL，会带上 UniTask、yooassetsystem）+ YooAsset；按需 `com.dories.objectpool` / `audio` / `storage` / `event`；UnityHFSM（OpenUPM `com.inspiaaa.unityhfsm`）
+- [ ] 安装 Dories：全部从 OpenUPM 装（scopes 写 `com.dories`、`com.cysharp.unitask`、`com.tuyoogame.yooasset`、`com.inspiaaa.unityhfsm`，片段见 GameFramework README）——GameFramework + UniTask + `com.dories.yooassetsystem`（自动带 YooAsset）；按需 `com.dories.objectpool` / `audio` / `storage` / `event`；UnityHFSM `com.inspiaaa.unityhfsm`
 - [ ] `npx skills add 13516093038/dories-framework` 装本 skill；项目根目录 CLAUDE.md 写项目特有约定（见文末）
 - [ ] 按 `architecture.md` 建目录和 asmdef：Launcher（AOT）/ Config / Gameplay / UI / Bootstrap（热更）/ Editor / Tests
 - [ ] 安装 Input System，Active Input Handling 设为 Input System Package

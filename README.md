@@ -4,17 +4,31 @@
 
 ## 安装
 
-在 Package Manager 中用 Git URL 添加：
+从 [OpenUPM](https://openupm.com/packages/com.dories.gameframework/) 安装。在 `Packages/manifest.json` 中加入（按需删掉不用的包）：
 
-```text
-https://github.com/13516093038/dories-framework.git
+```json
+"scopedRegistries": [
+  {
+    "name": "package.openupm.com",
+    "url": "https://package.openupm.com",
+    "scopes": ["com.dories", "com.cysharp.unitask", "com.tuyoogame.yooasset", "com.inspiaaa.unityhfsm"]
+  }
+],
+"dependencies": {
+  "com.dories.gameframework": "2.0.0",
+  "com.cysharp.unitask": "2.5.11",
+  "com.dories.yooassetsystem": "2.0.0",
+  "com.dories.objectpool": "1.0.0",
+  "com.dories.audio": "1.0.0",
+  "com.dories.storage": "1.0.0",
+  "com.dories.event": "2.0.0"
+}
 ```
 
-会一并拉取：
+也可以用 [openupm-cli](https://openupm.com/docs/getting-started-cli.html)：`openupm add com.dories.gameframework com.cysharp.unitask com.dories.yooassetsystem`。
 
-- UniTask `2.5.11`：`https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11`
-- YooAssetSystem：`https://github.com/13516093038/dories-yooassetsystem.git#split/yooassetsystem`
-- `com.unity.ugui` 1.0.0
+- `com.dories.logging` 作为依赖自动安装；`com.dories.yooassetsystem` 会自动带上 YooAsset 3.0.7。
+- UniTask、YooAssetSystem、对象池、音频、存档、事件都是可选的，装上后 GameFramework 通过 versionDefines 自动启用对应功能。UI 的异步接口需要 UniTask。
 
 `Prefabs/GameEntry.prefab` 只带 UI 节点。对象池、音频、存档是可选包（`com.dories.objectpool`、`com.dories.audio`、`com.dories.storage`）：装上后，选中场景里的 GameEntry（或打开预制体编辑），在 Inspector 里点「添加 ObjectPool / Audio / Storage」生成对应子节点。
 
